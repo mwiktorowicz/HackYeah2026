@@ -1,10 +1,10 @@
-# Ścieżka dla Ciebie
+# BezPrzeszkód
 
 Aplikacja webowa do planowania tras pieszych i sprawdzania miejsc w Krakowie pod kątem dostępności
 dla osób na wózkach i rodziców z wózkami dziecięcymi.
 
-Zespół: […] · Członkowie: Michał (@micchask), Ignacy (@Bleklajtnik), Paweł (@PawelK123),
-Gustaw (@gustawito), Miłosz (@mwiktorowicz) · HackYeah 2026: Kraków bez barier, Smart City
+Zespół: […] · Członkowie: Miłosz (@mwiktorowicz), Michał (@micchask), Ignacy (@Bleklajtnik), Paweł (@PawelK123),
+Gustaw (@gustawito)  · HackYeah 2026: Kraków bez barier, Smart City
 Film: […] · Prezentacja: […]
 
 ## Problem
