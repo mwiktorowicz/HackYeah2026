@@ -690,7 +690,9 @@ export function MapView({
         }
       }
       if (!picking.current && instance.getLayer(BARRIER_ICONS)) {
-        const layers = [REPORT_ICONS, BARRIER_ICONS].filter((id) => instance.getLayer(id))
+        const layers = [BARRIER_ICON_SELECTED, REPORT_ICONS, BARRIER_ICONS].filter((id) =>
+          instance.getLayer(id),
+        )
         const [barrier] = instance.queryRenderedFeatures(box, { layers })
         if (barrier) {
           onBarrier.current?.(String(barrier.properties.id))
@@ -712,7 +714,13 @@ export function MapView({
       // pod trasą i barierami - to tło informacyjne
       addGapLayers(instance)
       addPlaceLayers(instance)
-      for (const layer of [PLACE_CLUSTERS, PLACE_POINTS]) {
+      for (const layer of [
+        PLACE_CLUSTERS,
+        PLACE_POINTS,
+        BARRIER_ICONS,
+        BARRIER_ICON_SELECTED,
+        REPORT_ICONS,
+      ]) {
         instance.on('mouseenter', layer, () => {
           if (!picking.current) instance.getCanvas().style.cursor = 'pointer'
         })

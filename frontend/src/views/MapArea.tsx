@@ -1,5 +1,6 @@
 // Pełnoekranowa mapa + nakładki: kontrolki (Warstwy, Legenda), zgłoszenie, baner wskazywania punktu.
 // W nawigacji zamiast nakładek - widok w trakcie trasy (NavigationView).
+import { BarrierPopup } from '../components/BarrierPopup'
 import { useState } from 'react'
 import { useApp, useAppData } from '../app/context'
 import { openReport, useMapClick } from '../app/mapActions'
@@ -63,8 +64,16 @@ function usePopup(): MapPopup | null {
       ),
     }
   }
-  // Zgłoszenie użytkownika kliknięte na mapie: głosowanie innych (#62)
-  const reported = mapSelection ? null : barriers.find((b) => b.id === selectedBarrier && b.report)
+  // Bariera kliknięta na mapie; zgłoszenie użytkownika dodatkowo z głosowaniem (#62)
+  const clicked = mapSelection ? undefined : barriers.find((b) => b.id === selectedBarrier)
+  if (clicked && !clicked.report) {
+    return {
+      key: clicked.id,
+      point: clicked.location,
+      render: () => <BarrierPopup key={clicked.id} barrier={clicked} />,
+    }
+  }
+  const reported = clicked
   if (reported) {
     return {
       key: reported.id,
@@ -150,8 +159,8 @@ export function MapArea() {
         popup={navigating ? null : popup}
         onPopupClose={() => {
           dispatch({ type: 'selectOnMap', selection: null })
-          // okienko zgłoszenia (#62) zamyka się razem z zaznaczeniem bariery
-          if (selectedBarrier?.startsWith('report:')) dispatch({ type: 'selectBarrier', id: null })
+          // okienko bariery zamyka się razem z jej zaznaczeniem
+          if (selectedBarrier) dispatch({ type: 'selectBarrier', id: null })
         }}
         searchPin={mapSelection?.kind === 'search' ? mapSelection.result.point : null}
         resultPins={state.resultSet?.results ?? (showMine ? MY_PLACE_PINS : undefined)}
